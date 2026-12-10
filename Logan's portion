@@ -2,6 +2,11 @@ def convert_time(time):
     position = time.index(":")
     hours = int(time[:position ])
     minutes = int(time[position + 1:])
+
+    if hours > 23:
+        print("Invalid time")
+        return -1
+
     total_minutes = (hours * 60) + minutes
     return total_minutes
 
