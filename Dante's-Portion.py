@@ -6,21 +6,22 @@ def print_inventory():
 def convert_time():
     pass
 
-def checkout_item(member, item, quantity, time):
+def checkout_item():
     max_member_rentals = 1 # Placeholder value
 
     # Converts arguments into standard form and rejects data that is given in the wrong format
-    member = member.lower()
-    item = item.lower()
-    time = convert_time(time)
-    if not time:
+    member = input("Please enter the Member's name: ").lower()
+    item = input("Please enter the item being rented: ").lower()
+    time = convert_time(input("Please enter the current time (HH:MM): "))
+    if time < 0:
         print("Invalid Time")
-        return
+        return -1
+    quantity = input("Please enter the amount being rented: ")
     if quantity.isdigit():
         quantity = int(quantity)
     else:
         print("Invalid Quantity")
-        return
+        return -1
 
     # Finds the item in the inventory and gets the row as a list
     with open("inventory.csv", "r") as inventory:
@@ -31,30 +32,30 @@ def checkout_item(member, item, quantity, time):
         if not item_row:
             print("Item not found in inventory. Items are:")
             print_inventory()
-            return
+            return -1
 
     # Makes sure there is enough in the inventory for the rental
     if quantity > item_row["2"]:
         print(f"Not enough {item} in stock")
-        return
+        return -1
 
     # Makes sure the member doesn't have too many rentals out already
     with open("rentals.csv", "r") as rentals:
         reader = csv.reader(rentals)
         member_rentals = 0
         for line in reader:
-            if line[0] == member:
+            if line[0] == member and not line[5][1].isdigit():
                 member_rentals += 1
     if member_rentals > max_member_rentals:
         print("Please return an item before checking more items out")
-        return
+        return -1
 
     # Calculates the due time for the rental and makes sure it falls in the bounds of a 24-hour clock
-    due_time = str(time + item_row[3])
-    if due_time >= 2400:
-        due_time -= 2400
-    due_time = due_time[0:1] + ":" + due_time[2:3]
-
+    due_time = time + convert_time(item_row[3])
+    if due_time >= 1440:
+        print("Invalid Time")
+        return -1
+    due_time = f"{due_time // 60}:{due_time % 60}"
     # Adds a new rental to the file
     with open("rentals.csv", "a") as rentals:
         writer = csv.writer(rentals)
@@ -70,21 +71,60 @@ def checkout_item(member, item, quantity, time):
     with open("inventory.csv", "w") as inventory:
         writer = csv.writer(inventory)
         writer.writerows(item_rows)
+    print(f"The rental has been approved and is due at {due_time}")
 
 def is_overdue(member, item, time):
     member = member.lower()
     item = item.lower()
     time = convert_time(time)
-    if not time:
+    if time < 0:
         print("Invalid Time")
-        return
+        return -1
     with open("rentals.csv", "r") as rentals:
         reader = csv.reader(rentals)
         for row in reader:
-            if row[0] == member and row[1] == item:
+            if row[0] == member and row[1] == item and not row[5][1].isdigit():
                 checkout_time = convert_time(row[3])
+    if not checkout_time:
+        print("Rental could not be found")
+        return -1
     if time > checkout_time:
         return True
     else:
         return False
-                
+
+def return_item():
+    member = input("Please enter the Member's Name: ").lower()
+    item = input("Please enter the item being returned: ").lower()
+    time = input("Please ente the current time (HH:MM): ")
+    
+    with open("rentals.csv", "r") as rentals:
+        reader = csv.reader(rentals)
+        amount_returned = 0
+        for row in reader:
+            if row[0] == member and row[1] == item and not row[5][1].isdigit():
+                row[5] = time
+                amount_returned = row[2]
+        if not amount_returned:
+            print("Could not find rental")
+            return -1
+        updated_rentals = list(reader)
+
+    with open("rentals.csv", "w") as rentals:
+        writer = csv.writer(rentals)
+        writer.writerows(updated_rentals)
+
+    with open("inventory.csv", "r") as inventory:
+        reader = csv.reader(inventory)
+        for row in reader:
+            if row[0] == item:
+                row[2] += amount_returned
+        updated_inventory = list(reader)
+    with open("inventory.csv", "w") as inventory:
+        writer = csv.writer(inventory)
+        writer.writerows(updated_inventory)
+
+    if is_overdue(member, item, time):
+        print("The rental has been returned past its due time.")
+    else:
+        print("The rental has been returned.")
