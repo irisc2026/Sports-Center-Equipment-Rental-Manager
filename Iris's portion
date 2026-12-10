@@ -1,0 +1,34 @@
+def print_inventory():
+
+def print_rentals_out():
+
+def print_summary():
+
+
+def main():
+    print(
+        === Sports Center Equipment Rental ===
+        1. View Inventory
+        2. Check out equipment
+        3. Return equipment
+        4. View active rentals
+        5. Overdue and summary report
+        6. Add or update inventory item
+        7. Save and exit
+    )
+    
+    prompt = int(input("Select an option from 1-7"))
+
+    while prompt = 1:
+    
+    while prompt = 2:
+
+    while prompt = 3:
+
+    while prompt = 4:
+
+    while prompt = 5:
+
+    while prompt = 6:
+
+    while prompt = 7:
