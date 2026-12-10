@@ -1,6 +1,5 @@
 import csv
 
-max_member_rentals = 1 # Placeholder value
 
 def print_inventory():
     pass
@@ -8,11 +7,14 @@ def convert_time():
     pass
 
 def checkout_item(member, item, quantity, time):
+    max_member_rentals = 1 # Placeholder value
+
     # Converts arguments into standard form and rejects data that is given in the wrong format
     member = member.lower()
     item = item.lower()
     time = convert_time(time)
     if not time:
+        print("Invalid Time")
         return
     if quantity.isdigit():
         quantity = int(quantity)
@@ -37,7 +39,7 @@ def checkout_item(member, item, quantity, time):
         return
 
     # Makes sure the member doesn't have too many rentals out already
-    with open("rental.csv", "r") as rentals:
+    with open("rentals.csv", "r") as rentals:
         reader = csv.reader(rentals)
         member_rentals = 0
         for line in reader:
@@ -69,4 +71,20 @@ def checkout_item(member, item, quantity, time):
         writer = csv.writer(inventory)
         writer.writerows(item_rows)
 
-    
+def is_overdue(member, item, time):
+    member = member.lower()
+    item = item.lower()
+    time = convert_time(time)
+    if not time:
+        print("Invalid Time")
+        return
+    with open("rentals.csv", "r") as rentals:
+        reader = csv.reader(rentals)
+        for row in reader:
+            if row[0] == member and row[1] == item:
+                checkout_time = convert_time(row[3])
+    if time > checkout_time:
+        return True
+    else:
+        return False
+                
