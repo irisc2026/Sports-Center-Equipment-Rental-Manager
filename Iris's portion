@@ -4,7 +4,8 @@ def print_inventory(inventory):
         print("No items in inventory.")
     else:
         for item in inventory:
-            print(f"{item} : {inventory[item]}")
+            info = inventory[item]
+            print(f"{item} : {info['available']} available of {info['total']}")
 
 def load_rentals():
     rentals = []
@@ -115,9 +116,13 @@ def main():
         if choice == "1":
             print_inventory(inventory)
         elif choice == "2":
-            print("Check out is not built yet.")
+            checkout_item(inventory, rentals)
+            save_data(inventory)
+            save_rentals(rentals)        
         elif choice == "3":
-            print("Return is not built yet.")
+            return_item(inventory, rentals)
+            save_data(inventory)
+            save_rentals(rentals)
         elif choice == "4":
             print_rentals_out(rentals)
         elif choice == "5":
