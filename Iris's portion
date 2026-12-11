@@ -48,9 +48,7 @@ def print_rentals_out(rentals):
     for rental in rentals:
         if rental["return_time"] is None:
             found = True
-            print(f"{rental['member']} has {rental['quantity']} 
-                {rental['item']}, due at {format_time(rental['due_time'])}"
-            )
+            print(f"{rental['member']} has {rental['quantity']} {rental['item']}, due at {format_time(rental['due_time'])}")
     if found == False:
         print("No active rentals.")
 
@@ -62,9 +60,7 @@ def save_rentals(rentals):
             returned = ""
         else:
             returned = str(rental["return_time"])
-        file.write(f"{rental['member']},{rental['item']},{rental['quantity']},
-            {rental['checkout_time']},{rental['due_time']},{returned}\n"
-        )
+        file.write(f"{rental['member']},{rental['item']},{rental['quantity']}, {rental['checkout_time']},{rental['due_time']},{returned}\n")
     file.close()
 
 def print_summary():
@@ -73,7 +69,7 @@ def print_summary():
         now = convert_time(time_text)
     except ValueError:
         now = None
-    if now is None:
+    if now is None or now < 0:
         print("Please enter the time like 14:30.")
         return
 
@@ -85,9 +81,7 @@ def print_summary():
             out_count += 1
             if now > rental["due_time"]:
                 overdue_count += 1
-                print(f"{rental['member']} has {rental['quantity']} 
-                {rental['item']} (was due at {format_time(rental['due_time'])})"
-            )
+                print(f"{rental['member']} has {rental['quantity']} {rental['item']} (was due at {format_time(rental['due_time'])})")
     if overdue_count == 0:
         print("No overdue rentals.")
 
