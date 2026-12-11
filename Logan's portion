@@ -12,16 +12,17 @@ def convert_time(time):
 
 def load_data():
     inventory = {}
-    file = open("inventory.csv", "r")
+    from pathlib import Path
+    base_dir = Path(__file__).resolve().parent
+    file_path = base_dir / "inventory.csv"
+    with open(file_path, "r") as file:
+        for line in file:
+            line = line.strip()
+            parts = line.split(",")
+            item = parts[0]
+            quantity = parts[1]
+            inventory[item] = quantity
 
-    for line in file:
-        line = line.strip()
-        parts = line.split(",")
-        item = parts[0]
-        quantity = parts[1]
-        inventory[item] = quantity
-
-    file.close()
     return inventory
 
 def save_data(inventory):
