@@ -192,18 +192,21 @@ Comments: The program correctly prevents checkout of items that do not exist.
 
 Test 13 - Non-Numeric Quantity Input
 Menu Choice: 2
+
 Input:
-Member name: Egg
+Member name: bob
 Item name: basketball
 Quantity: e
 
-Expected Result: Handle invalid input safely.
+Expected Result:
+Handle invalid input safely and display an error message without crashing.
 
 Actual Result:
-Program crashes
+Quantity: e
+Invalid Quantity
 
-Status: FAIL
-Comments: The quantity input requires an integer. Entering a letter causes the program to crash. Input validation should be added to prevent this error.
+Status: PASS
+Comments: The program correctly detects that the quantity entered is not a valid integer and displays an error message instead of crashing. This confirms that input validation for the quantity field is working as expected.
 
 
 Test 14 - Invalid Time During Checkout
@@ -277,8 +280,8 @@ Comments: The program successfully saves data and exits the main loop.
 
 Test Summary
 Result	    Count
-PASS	        17
-FAIL	         1
+PASS	        18
+FAIL	         0
 Total Tests 	18
 
 Known Issue: The program crashes when a non-integer value is entered for the quantity field during checkout. Input validation should be added before converting the quantity to an integer.
