@@ -21,13 +21,13 @@ Python 3.14.2
 Open a terminal in the project folder, then run:
 
 ```
-python [filename].py
+python Sports-Center-Equipment-Rental-Manager.py
 ```
 
 ## Files
 | File | Description |
 |---|---|
-| `[filename].py` | The program |
+| `Sports-Center-Equipment-Rental-Manager.py` | The program |
 | `inventory.csv` | One row per item: name, total, available, max_hours |
 | `rentals.csv` | One row per rental: member, item, quantity, checkout_time, due_time, return_time. Times are saved as minutes since midnight, and return_time is blank while the item is still out |
 | `Testlog.md` | Record of our tests and results |
