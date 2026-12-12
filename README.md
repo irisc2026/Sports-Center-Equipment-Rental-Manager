@@ -5,8 +5,8 @@ A terminal program for front-desk staff at a sports center to keep track of equi
 
 ## Team Members
 - Iris Chambers (GitHub: irisc2026)
-- Logan [last name] (GitHub: [username])
-- Dante [last name] (GitHub: [username])
+- Logan Means (GitHub: LoganMeans75)
+- Dante Flores (GitHub: Etnad-Serolf)
 
 ## Approved Features
 1. **Inventory management:** view stock and update item totals.
@@ -15,7 +15,7 @@ A terminal program for front-desk staff at a sports center to keep track of equi
 4. **Rental tracking and reports:** shows active rentals, an overdue list, and a daily summary.
 
 ## Python Version
-Python [version]
+Python 3.14.2
 
 ## How to Run
 Open a terminal in the project folder, then run:
