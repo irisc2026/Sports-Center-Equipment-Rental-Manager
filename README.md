@@ -21,7 +21,7 @@ Python 3.14.2
 Open a terminal in the project folder, then run:
 
 ```
-python [filename].py
+python Sports-Center-Equipment-Rental-Manager.py
 ```
 
 ## Files
