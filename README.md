@@ -50,8 +50,6 @@ Tips:
 - Choose 7 to exit. Data is also saved after each change.
 
 ## Known Limitations
-- Rentals must be returned the same day.
-- Each member can have at most 3 items out at a time.
 - Items can be updated but not added or removed.
 - Court rentals are not included.
 - The program must be run from the project folder so it can find the CSV files.
